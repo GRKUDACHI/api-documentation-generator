@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation Generator</title>
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Base Reset and CSS Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #4fd1c5;
+            --primary-dark: #38c4b8;
+            --secondary: #667eea;
+            --text: #ffffff;
+            --muted: #a0aec0;
+            --bg: #0f1c26;
+            --bg-secondary: #1a2a3a;
+            --bg-tertiary: #0d1419;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(79, 209, 197, 0.12), transparent 28%),
+                        radial-gradient(circle at 80% 0%, rgba(44, 179, 171, 0.12), transparent 25%),
+                        linear-gradient(135deg, #0f1c26 0%, #1a2a3a 50%, #0d1419 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 28, 38, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-brand {
+            font-size: 1.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4fd1c5, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .nav-link {
+            color: #a0aec0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #4fd1c5;
+            background: rgba(79, 209, 197, 0.1);
+        }
+        
+        .nav-cta {
+            background: linear-gradient(135deg, #4fd1c5, #667eea);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(79, 209, 197, 0.3);
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 209, 197, 0.4);
+        }
+        
+        .animated-bg,
+        .floating-shape,
+        .floating-card,
+        .brand-icon,
+        .badge-icon {
+            display: none !important;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px 32px !important;
+            width: 100%;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 48px 24px !important;
+            margin-top: 32px !important;
+            background: linear-gradient(145deg, rgba(15, 28, 38, 0.8), rgba(26, 42, 58, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 0 !important;
+        }
+        .hero-badge {
+            margin-bottom: 16px !important;
+        }
+        .hero-title {
+            font-size: 3.5em;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px !important;
+            color: #ffffff;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #4fd1c5, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.2em;
+            color: #a0aec0;
+            line-height: 1.6;
+            margin-bottom: 32px !important;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px !important;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1em;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4fd1c5, #667eea);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 209, 197, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 209, 197, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(79, 209, 197, 0.1);
+            color: #4fd1c5;
+            border: 2px solid rgba(79, 209, 197, 0.3);
+        }
+        .btn-secondary:hover {
+            background: rgba(79, 209, 197, 0.2);
+            border-color: rgba(79, 209, 197, 0.5);
+        }
+        .btn-arrow {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            margin-top: 32px !important;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #4fd1c5;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .code-preview {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(15, 28, 38, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .code-dot:nth-child(1) {
+            background: #ff5f56; /* Red */
+        }
+        
+        .code-dot:nth-child(2) {
+            background: #ffbd2e; /* Yellow */
+        }
+        
+        .code-dot:nth-child(3) {
+            background: #27c93f; /* Green */
+        }
+        .code-title {
+            margin-left: auto;
+            font-size: 0.85em;
+            color: #a0aec0;
+            font-family: 'Courier New', monospace;
+        }
+        .code-content {
+            padding: 24px;
+            background: #0d1419;
+            overflow-x: auto;
+        }
+        .code-content pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+        .code-comment {
+            color: #718096;
+        }
+        .code-keyword {
+            color: #4fd1c5;
+        }
+        .code-method {
+            color: #667eea;
+            font-weight: 600;
+        }
+        .code-flag {
+            color: #f6ad55;
+        }
+        .code-string {
+            color: #68d391;
+        }
+        .features {
+            padding: 80px 0 !important;
+            margin-top: 64px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px !important;
+        }
+        .section-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 16px !important;
+            color: #ffffff;
+        }
+        .section-subtitle {
+            font-size: 1.2em;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .feature-card {
+            background: linear-gradient(145deg, rgba(15, 28, 38, 0.8), rgba(26, 42, 58, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(79, 209, 197, 0.5);
+            box-shadow: 0 20px 40px rgba(79, 209, 197, 0.2);
+        }
+        .feature-icon-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .feature-icon {
+            font-size: 3em;
+            position: relative;
+            z-index: 2;
+        }
+        .icon-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(79, 209, 197, 0.3), transparent);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .feature-card h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .feature-card p {
+            color: #a0aec0;
+            line-height: 1.6;
+            font-size: 1em;
+        }
+        .feature-highlight {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4fd1c5, #667eea);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .feature-card:hover .feature-highlight {
+            transform: scaleX(1);
+        }
+        .cta-section {
+            margin: 80px 0 !important;
+            padding: 64px 32px !important;
+            background: linear-gradient(145deg, rgba(79, 209, 197, 0.1), rgba(102, 126, 234, 0.1));
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            border-radius: 24px;
+            text-align: center;
+        }
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .cta-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 16px !important;
+            color: #ffffff;
+        }
+        .cta-subtitle {
+            font-size: 1.2em;
+            color: #a0aec0;
+            margin-bottom: 32px !important;
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .about-section {
+            padding: 80px 0;
+            margin-top: 64px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .about-text {
+            color: #ffffff;
+            line-height: 1.8;
+        }
+        .about-text h3 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #4fd1c5;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .about-text h3:first-child {
+            margin-top: 0;
+        }
+        .about-text p {
+            font-size: 1.1em;
+            color: #a0aec0;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 32px 0;
+        }
+        .benefits-list li {
+            padding: 16px 0;
+            padding-left: 40px;
+            position: relative;
+            color: #a0aec0;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4fd1c5;
+            font-weight: 700;
+            font-size: 1.5em;
+        }
+        .benefits-list li strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .footer {
+            background: linear-gradient(180deg, rgba(15, 28, 38, 0.95), rgba(12, 20, 28, 0.98));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 64px 0 32px;
+            margin-top: 80px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+        }
+        .footer-brand h3 {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #4fd1c5, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .footer-brand p {
+            color: #a0aec0;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .footer-links h4 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95em;
+        }
+        .footer-links a:hover {
+            color: #4fd1c5;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 32px 24px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-bottom p {
+            color: #a0aec0;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #a0aec0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+        }
+        .social-link:hover {
+            background: rgba(79, 209, 197, 0.1);
+            border-color: rgba(79, 209, 197, 0.3);
+            color: #4fd1c5;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                text-align: center;
+            }
+            .hero-image {
+                order: -1;
+            }
+            .hero-title {
+                font-size: 2.5em;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+            }
+            .nav-brand {
+                font-size: 1.2em;
+            }
+            .nav-links {
+                gap: 8px;
+            }
+            .nav-link, .nav-cta {
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+            .hero {
+                padding: 32px 16px;
+            }
+            .hero-title {
+                font-size: 2em;
+            }
+            .hero-subtitle {
+                font-size: 1em;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .section-title {
+                font-size: 2em;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cta-title {
+                font-size: 2em;
+            }
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: rgba(79, 209, 197, 0.1);
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: #4fd1c5;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            margin-right: 12px;
+        }
+        .theme-toggle:hover {
+            background: rgba(79, 209, 197, 0.2);
+            border-color: rgba(79, 209, 197, 0.5);
+            transform: scale(1.05);
+        }
+        
+        /* Light Theme Styles - Enhanced */
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-color: rgba(226, 232, 240, 0.8);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        [data-theme="light"] body {
+            background: radial-gradient(circle at 20% 20%, rgba(79, 209, 197, 0.08), transparent 28%),
+                        radial-gradient(circle at 80% 0%, rgba(102, 126, 234, 0.08), transparent 25%),
+                        linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%) !important;
+            color: var(--text-primary);
+        }
+        
+        [data-theme="light"] .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        [data-theme="light"] .nav-brand {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .nav-link {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .nav-link:hover {
+            color: #4fd1c5 !important;
+            background: rgba(79, 209, 197, 0.08) !important;
+        }
+        
+        [data-theme="light"] .hero {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95)) !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+        }
+        
+        [data-theme="light"] .hero-title {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .gradient-text {
+            background: linear-gradient(135deg, #4fd1c5, #667eea) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        
+        [data-theme="light"] .hero-subtitle {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .feature-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95)) !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        [data-theme="light"] .feature-card:hover {
+            box-shadow: 0 20px 40px rgba(79, 209, 197, 0.15) !important;
+        }
+        
+        [data-theme="light"] .feature-card h3 {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .feature-card p {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .cta-section {
+            background: linear-gradient(145deg, rgba(79, 209, 197, 0.12), rgba(102, 126, 234, 0.1)) !important;
+            border: 1px solid rgba(79, 209, 197, 0.25) !important;
+            box-shadow: 0 4px 12px rgba(79, 209, 197, 0.1) !important;
+        }
+        
+        [data-theme="light"] .cta-title {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .cta-subtitle {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .footer {
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.98), rgba(255, 255, 255, 0.98)) !important;
+            border-top: 1px solid var(--border-color) !important;
+        }
+        
+        [data-theme="light"] .footer-brand h3 {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .footer-links h4 {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .footer-links a {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .footer-links a:hover {
+            color: #4fd1c5 !important;
+        }
+        
+        [data-theme="light"] .about-text h3 {
+            color: #0e7490 !important;
+        }
+        
+        [data-theme="light"] .about-text p {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .benefits-list li {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .stat-label {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .stat-number {
+            color: #0e7490 !important;
+        }
+        
+        /* Section Headers - Light Theme */
+        [data-theme="light"] .section-title {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .section-subtitle {
+            color: var(--text-secondary) !important;
+        }
+        
+        /* About Section - Light Theme */
+        [data-theme="light"] .about-section {
+            background: transparent !important;
+            border: none !important;
+        }
+        
+        [data-theme="light"] .benefits-list {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .benefits-list strong {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .hero-stats {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9)) !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        [data-theme="light"] .code-preview {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95)) !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        [data-theme="light"] .code-content {
+            background: rgba(255, 255, 255, 0.98) !important;
+        }
+        
+        [data-theme="light"] .code-content pre {
+            color: var(--text-primary) !important;
+        }
+        
+        [data-theme="light"] .theme-toggle {
+            background: rgba(79, 209, 197, 0.12) !important;
+            border-color: rgba(79, 209, 197, 0.25) !important;
+            color: #0e7490 !important;
+        }
+        
+        [data-theme="light"] .theme-toggle:hover {
+            background: rgba(79, 209, 197, 0.18) !important;
+            border-color: rgba(79, 209, 197, 0.4) !important;
+        }
+        
+        /* Buttons - Light Theme */
+        [data-theme="light"] .btn {
+            color: #ffffff !important;
+        }
+        
+        [data-theme="light"] .btn-primary {
+            background: linear-gradient(135deg, #4fd1c5, #667eea) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(79, 209, 197, 0.3) !important;
+        }
+        
+        [data-theme="light"] .btn-primary:hover {
+            background: linear-gradient(135deg, #38c4b8, #5568d9) !important;
+            box-shadow: 0 6px 16px rgba(79, 209, 197, 0.4) !important;
+        }
+        
+        [data-theme="light"] .btn-secondary {
+            background: rgba(79, 209, 197, 0.1) !important;
+            color: #4fd1c5 !important;
+            border: 2px solid rgba(79, 209, 197, 0.3) !important;
+        }
+        
+        [data-theme="light"] .btn-secondary:hover {
+            background: rgba(79, 209, 197, 0.2) !important;
+            border-color: rgba(79, 209, 197, 0.5) !important;
+            color: #38c4b8 !important;
+        }
+        
+        [data-theme="light"] .cta-button {
+            background: linear-gradient(135deg, #4fd1c5, #667eea) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(79, 209, 197, 0.3) !important;
+        }
+        
+        [data-theme="light"] .cta-button:hover {
+            background: linear-gradient(135deg, #38c4b8, #5568d9) !important;
+            box-shadow: 0 6px 16px rgba(79, 209, 197, 0.4) !important;
+        }
+        
+        [data-theme="light"] .btn-arrow {
+            color: #ffffff !important;
+        }
+        
+        [data-theme="light"] .nav-cta {
+            background: linear-gradient(135deg, #4fd1c5, #667eea) !important;
+            color: #ffffff !important;
+        }
+        
+        [data-theme="light"] .nav-cta:hover {
+            background: linear-gradient(135deg, #38c4b8, #5568d9) !important;
+        }
+        
+        /* Hero Stats - Light Theme */
+        [data-theme="light"] .hero-stats {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+        
+        /* Code Preview - Light Theme */
+        [data-theme="light"] .code-preview {
+            background: #f8f9fa !important;
+            border: 1px solid var(--border-color) !important;
+        }
+        
+        [data-theme="light"] .code-content {
+            background: #ffffff !important;
+        }
+        
+        [data-theme="light"] .code-content pre {
+            color: #1a1a1a !important;
+        }
+        
+        /* Code Dots - Light Theme (keep colors visible) */
+        [data-theme="light"] .code-dot:nth-child(1) {
+            background: #ff5f56 !important; /* Red */
+        }
+        
+        [data-theme="light"] .code-dot:nth-child(2) {
+            background: #ffbd2e !important; /* Yellow */
+        }
+        
+        [data-theme="light"] .code-dot:nth-child(3) {
+            background: #27c93f !important; /* Green */
+        }
+        
+        /* Footer - Light Theme Additional */
+        [data-theme="light"] .footer-brand p {
+            color: var(--text-secondary) !important;
+        }
+        
+        [data-theme="light"] .footer-bottom {
+            color: var(--text-secondary) !important;
+            border-top: 1px solid var(--border-color) !important;
+        }
+        
+        /* Dark Theme (Default) - Keep existing styles */
+        [data-theme="dark"] {
+            --bg-primary: #0f1c26;
+            --bg-secondary: #1a2a3a;
+            --bg-tertiary: #0d1419;
+        }
+    </style>
+</head>
+<body>
+
+        <nav class="navbar">
+        <div class="nav-brand">
+            <span>API Doc Generator</span>
+        </div>
+            <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+                <a href="/login.html" class="nav-link">Login</a>
+                <a href="/register.html" class="nav-cta">Sign Up</a>
+            </div>
+        </nav>
+
+    <div class="container">
+
+        <main class="hero">
+            <div class="hero-content" data-aos="zoom-in" data-aos-duration="1000">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Generate Beautiful</span><br>
+                    API Documentation
+                </h1>
+                <p class="hero-subtitle">Transform your curl commands into professional markdown documentation and interactive presentations in seconds</p>
+                <div class="hero-cta">
+                    <a href="/login.html" class="btn btn-large btn-primary">
+                        <span>Get Started</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="/register.html" class="btn btn-large btn-secondary">Create Account</a>
+                </div>
+                <div class="hero-stats" data-aos="zoom-in-up" data-aos-delay="200" data-aos-duration="800">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-label">Docs Generated</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="99">0</div>
+                        <div class="stat-label">% Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1000">
+                <div class="code-preview">
+                    <div class="code-header">
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+                        <span class="code-title">api-doc-generator</span>
+                    </div>
+                    <div class="code-content">
+                        <pre><code><span class="code-comment"># Generate API Documentation</span>
+<span class="code-keyword">curl</span> -X <span class="code-method">POST</span> \
+  <span class="code-flag">-H</span> <span class="code-string">"Content-Type: application/json"</span> \
+  <span class="code-flag">-H</span> <span class="code-string">"Authorization: Bearer token"</span> \
+  <span class="code-flag">-d</span> <span class="code-string">'{"name": "John"}'</span>
+
+<span class="code-comment"># ✨ Beautiful docs generated!</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="features">
+            <div class="section-header" data-aos="zoom-in" data-aos-duration="800">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need to create stunning API documentation</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100" data-aos-easing="ease-in-out">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📝</div>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3>Markdown Documentation</h3>
+                    <p>Generate clean, professional markdown documentation from your API requests with automatic field extraction</p>
+                    <div class="feature-highlight"></div>
+            </div>
+            <div class="feature-card" data-aos="zoom-out" data-aos-duration="800" data-aos-delay="200" data-aos-easing="ease-in-out">
+                    <div class="feature-icon-wrapper">
+                <div class="feature-icon">🎯</div>
+                        <div class="icon-glow"></div>
+                    </div>
+                <h3>Interactive Presentations</h3>
+                    <p>Create beautiful slide presentations perfect for sharing with your team and stakeholders</p>
+                    <div class="feature-highlight"></div>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300" data-aos-easing="ease-in-out">
+                    <div class="feature-icon-wrapper">
+                <div class="feature-icon">🔒</div>
+                        <div class="icon-glow"></div>
+                    </div>
+                <h3>Secure & Private</h3>
+                    <p>Your documentation is stored securely with JWT authentication and encrypted data</p>
+                    <div class="feature-highlight"></div>
+                </div>
+                <div class="feature-card" data-aos="zoom-out" data-aos-duration="800" data-aos-delay="400" data-aos-easing="ease-in-out">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">⚡</div>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Generate documentation in seconds, even for large and complex API payloads</p>
+                    <div class="feature-highlight"></div>
+                </div>
+                <div class="feature-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" data-aos-easing="ease-in-out">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📊</div>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3>Multiple Formats</h3>
+                    <p>Export to Markdown, PDF, DOC, and HTML formats for maximum flexibility</p>
+                    <div class="feature-highlight"></div>
+                </div>
+                <div class="feature-card" data-aos="zoom-out" data-aos-duration="800" data-aos-delay="600" data-aos-easing="ease-in-out">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🎨</div>
+                        <div class="icon-glow"></div>
+                    </div>
+                    <h3>Beautiful Design</h3>
+                    <p>Automatically formatted documentation with professional styling and layouts</p>
+                    <div class="feature-highlight"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="section-header" data-aos="zoom-in" data-aos-duration="800">
+                <h2 class="section-title">About API Doc Generator</h2>
+                <p class="section-subtitle">Streamlining API documentation for development teams</p>
+            </div>
+            <div class="about-content" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="200">
+                <div class="about-text">
+                    <h3>The Challenge We Solve</h3>
+                    <p>In today's fast-paced development environment, creating comprehensive API documentation has traditionally been a time-consuming and manual process. Developers often spend hours copying API details into Word documents, formatting endpoints, documenting request and response structures, and ensuring consistency across multiple API endpoints. This manual approach not only consumes valuable development time but also increases the risk of errors and inconsistencies.</p>
+                    
+                    <h3>Our Solution</h3>
+                    <p>API Doc Generator revolutionizes this process by automating the entire documentation workflow. Simply copy and paste your curl command, and our intelligent system instantly generates professional, well-structured documentation in multiple formats. What used to take hours can now be accomplished in seconds, allowing your team to focus on what matters most—building great software.</p>
+                    
+                    <h3>Built for Your Team</h3>
+                    <p>This tool was specifically designed with junior developers and development teams in mind. When clients request API documentation, you no longer need to spend hours manually creating documents. Our platform ensures that every team member can quickly generate accurate, professional documentation that meets client requirements, regardless of their experience level.</p>
+                    
+                    <h3>Key Benefits</h3>
+                    <ul class="benefits-list">
+                        <li><strong>Time Efficiency:</strong> Transform hours of manual work into seconds of automated generation</li>
+                        <li><strong>Consistency:</strong> Every document follows the same professional format and structure</li>
+                        <li><strong>Multiple Formats:</strong> Export to Markdown, PDF, DOC, or HTML based on your client's needs</li>
+                        <li><strong>Easy to Use:</strong> No technical expertise required—just paste your curl command and download</li>
+                        <li><strong>Professional Output:</strong> Generate documentation that impresses clients and stakeholders</li>
+                        <li><strong>Error Reduction:</strong> Automated generation eliminates manual errors and inconsistencies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content" data-aos="zoom-in" data-aos-duration="1000" data-aos-easing="ease-in-out">
+                <h2 class="cta-title">Ready to Create Amazing Documentation?</h2>
+                <p class="cta-subtitle">Join thousands of developers creating beautiful API docs</p>
+                <a href="/register.html" class="btn btn-large btn-primary cta-button">
+                    <span>Start Free Today</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>API Doc Generator</h3>
+                <p>Transform your curl commands into beautiful, professional API documentation in seconds. Free forever, no credit card required.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="/index.html">Features</a></li>
+                    <li><a href="/generator.html">Generator</a></li>
+                    <li><a href="/register.html">Pricing</a></li>
+                    <li><a href="#features">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#docs">Documentation</a></li>
+                    <li><a href="#api">API Reference</a></li>
+                    <li><a href="#status">Status</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 API Doc Generator. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="GitHub">⚡</a>
+                <a href="#" class="social-link" aria-label="Twitter">📱</a>
+                <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/landing.js"></script>
+    <script>
+        // Initialize AOS - animations will trigger every time elements scroll into view
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: false,  // Set to false so animations work every time you scroll
+            offset: 100,
+            mirror: true  // Elements animate out when scrolling past them
+        });
+    </script>
+</body>
+</html>
+
